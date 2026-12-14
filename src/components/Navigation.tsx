@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import Link from "next/link";
 
 const LINKS = [
   { href: "/#experience", label: "Experience" },
@@ -27,15 +28,15 @@ export default function Navigation() {
       }`}
     >
       <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
-        <a href="/" className="font-mono text-sm font-semibold tracking-tight text-zinc-100">
+        <Link href="/" className="font-mono text-sm font-semibold tracking-tight text-zinc-100">
           ryan<span className="text-emerald-400">.</span>rahrooh
-        </a>
+        </Link>
 
         <div className="hidden items-center gap-8 md:flex">
           {LINKS.map((l) => (
-            <a key={l.href} href={l.href} className="text-sm text-zinc-400 transition hover:text-zinc-100">
+            <Link key={l.href} href={l.href} className="text-sm text-zinc-400 transition hover:text-zinc-100">
               {l.label}
-            </a>
+            </Link>
           ))}
           <a
             href="/Ryan_Rahrooh_Resume.pdf"
@@ -67,14 +68,14 @@ export default function Navigation() {
       {open && (
         <div className="border-t border-white/5 px-6 pb-6 md:hidden">
           {LINKS.map((l) => (
-            <a
+            <Link
               key={l.href}
               href={l.href}
               onClick={() => setOpen(false)}
               className="block py-3 text-zinc-300 hover:text-white"
             >
               {l.label}
-            </a>
+            </Link>
           ))}
           <a href="/Ryan_Rahrooh_Resume.pdf" target="_blank" rel="noopener noreferrer" className="block py-3 text-emerald-400">
             Resume (PDF)
