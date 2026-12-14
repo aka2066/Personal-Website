@@ -1,119 +1,89 @@
 "use client";
 
-import React from 'react';
-import Link from 'next/link';
-import { motion } from 'framer-motion';
-import AnimatedBackground from './AnimatedBackground';
-import Polaroid from './Polaroid';
+import React from "react";
+import { motion } from "framer-motion";
+import { GitHubIcon, LinkedInIcon, MailIcon } from "./Icons";
 
-const HeroSection: React.FC = () => {
+const STATS = [
+  { value: "2,000+", label: "commits shipped since 2025" },
+  { value: "10,000+", label: "users on CoAuthor.ai" },
+  { value: "178s → 1.6s", label: "slowest query, after a rewrite" },
+];
+
+const fade = (delay: number) => ({
+  initial: { opacity: 0, y: 16 },
+  animate: { opacity: 1, y: 0 },
+  transition: { duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] as const },
+});
+
+export default function HeroSection() {
   return (
-    <section className="relative h-screen flex items-center justify-center text-center overflow-hidden">
-      {/* Animated Background */}
-      <AnimatedBackground />
-      
-      {/* Central content with name and title */}
-      <div className="relative z-20 w-full max-w-4xl mx-auto px-4 flex flex-col items-center">
-        {/* Semi-transparent overlay for name and title */}
-        <motion.div 
-          className="bg-black/40 backdrop-blur-md rounded-2xl px-8 py-6 mb-12 w-full max-w-xl"
-          initial={{ opacity: 0, y: -20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
-        >
-          <motion.h1 
-            className="text-5xl md:text-6xl font-bold mb-3 text-white"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.8, delay: 0.4 }}
+    <section id="top" className="relative overflow-hidden">
+      {/* Background: faint grid fading out, plus a soft glow */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 [background-image:linear-gradient(to_right,rgb(255_255_255/0.04)_1px,transparent_1px),linear-gradient(to_bottom,rgb(255_255_255/0.04)_1px,transparent_1px)] [background-size:56px_56px] [mask-image:radial-gradient(ellipse_70%_60%_at_50%_0%,black,transparent)]"
+      />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -top-40 left-1/2 h-[520px] w-[900px] -translate-x-1/2 rounded-full bg-emerald-500/15 blur-[120px]"
+      />
+
+      <div className="relative mx-auto max-w-6xl px-6 pb-24 pt-36 md:pb-32 md:pt-44">
+        <motion.div {...fade(0)} className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-zinc-300">
+          <span className="relative flex h-2 w-2">
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60" />
+            <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
+          </span>
+          Software Engineer · Orlando, FL
+        </motion.div>
+
+        <motion.h1 {...fade(0.08)} className="max-w-4xl text-5xl font-semibold tracking-tight text-white md:text-7xl">
+          Ryan Rahrooh
+        </motion.h1>
+
+        <motion.p {...fade(0.16)} className="mt-6 max-w-2xl text-lg leading-relaxed text-zinc-400 md:text-xl">
+          I build AI products and the data platforms behind them, from LLM agents and RAG to AWS pipelines and the
+          dashboards teams run on. Currently engineering at{" "}
+          <span className="text-zinc-100">Carter Pierce</span> and <span className="text-zinc-100">Altercall</span>.
+        </motion.p>
+
+        <motion.div {...fade(0.24)} className="mt-10 flex flex-wrap items-center gap-3">
+          <a
+            href="#projects"
+            className="rounded-full bg-emerald-400 px-6 py-3 text-sm font-medium text-zinc-950 transition hover:bg-emerald-300"
           >
-            Ryan Rahrooh
-          </motion.h1>
-          
-          <motion.h2 
-            className="text-xl md:text-3xl text-gray-200 mb-2"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.8, delay: 0.6 }}
+            View my work
+          </a>
+          <a
+            href="#experience"
+            className="rounded-full border border-white/15 px-6 py-3 text-sm font-medium text-zinc-100 transition hover:border-white/30 hover:bg-white/5"
           >
-            Software Engineer
-          </motion.h2>
+            Experience
+          </a>
+          <div className="ml-2 flex items-center gap-1">
+            <a href="https://github.com/aka2066" target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="rounded-full p-2.5 text-zinc-400 transition hover:bg-white/5 hover:text-white">
+              <GitHubIcon className="h-5 w-5" />
+            </a>
+            <a href="https://www.linkedin.com/in/ryan-rahrooh/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="rounded-full p-2.5 text-zinc-400 transition hover:bg-white/5 hover:text-white">
+              <LinkedInIcon className="h-5 w-5" />
+            </a>
+            <a href="mailto:ryan.rahrooh@outlook.com" aria-label="Email" className="rounded-full p-2.5 text-zinc-400 transition hover:bg-white/5 hover:text-white">
+              <MailIcon className="h-5 w-5" />
+            </a>
+          </div>
         </motion.div>
-        
-        {/* Polaroid Images Container */}
-        <div className="relative w-full h-[450px]">
-          {/* Top left polaroid */}
-          <div className="absolute top-[-50px] left-[5%]">
-            <Polaroid 
-              imageUrl="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjMwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iNDAwIiBoZWlnaHQ9IjMwMCIgZmlsbD0iI2YwZjBmMCIvPjx0ZXh0IHg9IjUwJSIgeT0iNTAlIiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyNCIgZmlsbD0iIzk5OSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZHk9Ii4zZW0iPkdyYWR1YXRpb24gRGF5PC90ZXh0Pjwvc3ZnPg==" 
-              caption="Graduation Day" 
-              rotation={15} 
-              delay={0.3} 
-            />
-          </div>
-          
-          {/* Top right polaroid */}
-          <div className="absolute top-[-20px] right-[5%]">
-            <Polaroid 
-              imageUrl="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjMwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iNDAwIiBoZWlnaHQ9IjMwMCIgZmlsbD0iI2YwZjBmMCIvPjx0ZXh0IHg9IjUwJSIgeT0iNTAlIiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyNCIgZmlsbD0iIzk5OSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZHk9Ii4zZW0iPlByb2R1Y3QgTGF1bmNoPC90ZXh0Pjwvc3ZnPg==" 
-              caption="Product Launch" 
-              rotation={-10} 
-              delay={0.5} 
-            />
-          </div>
-          
-          {/* Bottom left polaroid */}
-          <div className="absolute bottom-[-20px] left-[15%]">
-            <Polaroid 
-              imageUrl="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjMwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iNDAwIiBoZWlnaHQ9IjMwMCIgZmlsbD0iI2YwZjBmMCIvPjx0ZXh0IHg9IjUwJSIgeT0iNTAlIiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyNCIgZmlsbD0iIzk5OSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZHk9Ii4zZW0iPkZhbWlseSBWaXNpdHM8L3RleHQ+PC9zdmc+" 
-              caption="Family Visits" 
-              rotation={-8} 
-              delay={0.7} 
-            />
-          </div>
-          
-          {/* Bottom right polaroid */}
-          <div className="absolute bottom-[-50px] right-[15%]">
-            <Polaroid 
-              imageUrl="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjMwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iNDAwIiBoZWlnaHQ9IjMwMCIgZmlsbD0iI2YwZjBmMCIvPjx0ZXh0IHg9IjUwJSIgeT0iNTAlIiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyNCIgZmlsbD0iIzk5OSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZHk9Ii4zZW0iPk1vbnRlcmV5IEJlYWNoPC90ZXh0Pjwvc3ZnPg==" 
-              caption="Monterey Beach" 
-              rotation={12} 
-              delay={0.9} 
-            />
-          </div>
-        </div>
-        
-        {/* Location indicator */}
-        <motion.div 
-          className="absolute bottom-8 flex items-center text-white text-xl"
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 1.2 }}
-        >
-          <svg className="w-6 h-6 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
-          </svg>
-          <span>Orlando, FL</span>
-        </motion.div>
-        
-        {/* Navigation buttons for main sections */}
-        <motion.div 
-          className="absolute -bottom-12 flex space-x-4"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.8, delay: 1.4 }}
-        >
-          <Link href="#about" className="px-6 py-3 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition">
-            About Me
-          </Link>
-          <Link href="#projects" className="px-6 py-3 border border-blue-400 text-white rounded-md hover:bg-blue-500/30 transition">
-            View Projects
-          </Link>
-        </motion.div>
+
+        <motion.dl {...fade(0.32)} className="mt-16 grid max-w-3xl grid-cols-1 gap-6 border-t border-white/10 pt-8 sm:grid-cols-3">
+          {STATS.map((s) => (
+            <div key={s.label}>
+              <dt className="sr-only">{s.label}</dt>
+              <dd className="font-mono text-2xl font-semibold text-white">{s.value}</dd>
+              <dd className="mt-1 text-sm text-zinc-500">{s.label}</dd>
+            </div>
+          ))}
+        </motion.dl>
       </div>
     </section>
   );
-};
-
-export default HeroSection;
+}

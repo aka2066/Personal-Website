@@ -30,7 +30,7 @@ export interface Project {
 export const projects: Project[] = [
   {
     title: "Sales & Coaching Analytics Platform",
-    org: "AlterCall",
+    org: "Altercall",
     period: "2025 – Present",
     summary:
       "Serverless data platform and internal dashboards for an AI-powered coaching company. It syncs CRM, dialer and billing data into Postgres and turns it into sales metrics the team uses every day.",
@@ -38,7 +38,7 @@ export const projects: Project[] = [
       "Built AWS CDK infrastructure with Lambda-based ETL that syncs HubSpot CRM into Postgres, with watermark lag guards and CloudWatch alarms on webhook pipelines",
       "Shipped SDR leaderboards, speed-to-lead, funnel and revenue metrics APIs behind a React lead-delegation dashboard",
       "Created a Claude-powered generator that writes client briefs for closer calls, plus renewal-report automation",
-      "Fixed production performance issues (504s, table bloat) by materializing CTEs and reworking sync jobs",
+      "Cut the slowest leaderboard query from 178 s to 1.6 s and added Postgres response caching and query timeouts",
     ],
     tech: ["AWS CDK", "Lambda", "PostgreSQL", "TypeScript", "Python", "React", "HubSpot API", "Anthropic Claude"],
     categories: ["Cloud & Data", "Full-Stack", "AI"],
@@ -52,18 +52,18 @@ export const projects: Project[] = [
     featured: true,
   },
   {
-    title: "CarterPierce Recruiting Platform",
-    org: "CarterPierce (via AskBubs)",
-    period: "2025 – Present",
+    title: "Carter Pierce Recruiting Platform",
+    org: "Carter Pierce",
+    period: "2026 – Present",
     summary:
       "Recruiting operations platform plus a public candidate portal for an executive search firm. Salesforce stays the system of record while recruiters work in a faster custom app.",
     highlights: [
       "Built a Next.js 14 app with Salesforce SSO, role-based page access, and read/write sync of Contacts, Accounts, Opportunities and Campaigns",
       "Designed a multi-step outreach cadence engine across email (Microsoft Graph and Azure Communication Services), SMS (Twilio) and LinkedIn, with replies and opt-outs pausing sequences",
       "Added human-in-the-loop contact enrichment using Apollo and Apify, with a review queue before write-back",
-      "Set up CI that lints, typechecks and tests every schema migration on a throwaway Neon Postgres branch",
+      "Replaced Inngest with a Postgres-backed job runner and cut Salesforce API calls from ~150 a minute to ~3 with a local mirror and shared cache",
     ],
-    tech: ["Next.js", "TypeScript", "Salesforce", "Neon Postgres", "Drizzle", "Inngest", "Twilio", "FastAPI", "Claude"],
+    tech: ["Next.js", "TypeScript", "Salesforce", "PostgreSQL", "Drizzle", "Azure", "Twilio", "FastAPI", "Claude"],
     categories: ["Full-Stack", "Cloud & Data", "AI"],
     isPrivate: true,
     live: "https://carterpierce-website.vercel.app",
@@ -77,7 +77,7 @@ export const projects: Project[] = [
   {
     title: "CoAuthor.ai",
     org: "AskBubs",
-    period: "2023 – Present",
+    period: "2023 – 2025",
     summary:
       "AI writing and self-publishing platform that helps authors take a book from manuscript to an Amazon KDP-ready print file, serving 10,000+ users.",
     highlights: [
