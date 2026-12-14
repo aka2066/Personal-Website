@@ -78,7 +78,7 @@ export default function Home() {
               <ul className="list-disc list-inside mb-4 text-gray-700 dark:text-gray-300">
                 <li>Led the development of a portable ground control system and a UAV command and control center for a Department of Defense (DoD) contract, designed in Autodesk Inventor to ensure robust and efficient operations.</li>
                 <li>Collaborated as part of a three-person engineering team on a NASA SBIR Phase 1 contract to develop Multidisciplinary Instrument Tool and Analysis (MITA), an AI framework integrating machine learning algorithms, ETL pipelines, data processing, and communication protocols.</li>
-                <li>Constructed MITA's user interface using React, Node, Express, Rest APIs, and AWS alongside a live data pipeline to process unstructured data by integrating a telemetry server and cloud storage to display insights on Open MCT.</li>
+                <li>Constructed MITA&apos;s user interface using React, Node, Express, Rest APIs, and AWS alongside a live data pipeline to process unstructured data by integrating a telemetry server and cloud storage to display insights on Open MCT.</li>
               </ul>
             </div>
 
