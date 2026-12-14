@@ -20,7 +20,7 @@ export default function Home() {
         <section id="skills" className="mx-auto max-w-6xl px-6 py-24 md:py-32">
           <SectionHeading index="03" title="Skills" subtitle="The tools I reach for most, grouped by where they sit in the stack." />
 
-          <div className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 sm:grid-cols-2 lg:grid-cols-4">
             {skills.map((g) => (
               <div key={g.group} className="bg-zinc-950 p-6">
                 <h3 className="font-mono text-xs uppercase tracking-widest text-zinc-500">{g.group}</h3>

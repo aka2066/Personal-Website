@@ -52,7 +52,7 @@ export const projects: Project[] = [
     featured: true,
   },
   {
-    title: "CarterPierce Recruiting Platform",
+    title: "Carter Pierce Recruiting Platform",
     org: "Carter Pierce",
     period: "2026 – Present",
     summary:

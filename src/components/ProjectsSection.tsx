@@ -42,10 +42,20 @@ function Header({ project, tall }: { project: Project; tall: boolean }) {
         aria-hidden
         className="absolute inset-0 [background-image:radial-gradient(rgb(255_255_255/0.08)_1px,transparent_1px)] [background-size:18px_18px] [mask-image:linear-gradient(to_bottom,black,transparent)]"
       />
-      <div className="absolute bottom-5 left-6 right-6">
-        <p className="font-mono text-xs uppercase tracking-widest text-zinc-400">{project.org ?? "Personal project"}</p>
-        <p className="mt-1 text-2xl font-semibold tracking-tight text-white">{project.title}</p>
-      </div>
+      <p className="absolute left-6 top-5 font-mono text-xs uppercase tracking-widest text-zinc-400">
+        {project.org ?? "Personal project"}
+      </p>
+      <p
+        aria-hidden
+        className="absolute -bottom-6 right-4 select-none text-[7rem] font-bold leading-none tracking-tighter text-white/[0.07]"
+      >
+        {project.title
+          .split(/[\s:&]+/)
+          .filter((w) => /^[A-Za-z0-9]/.test(w))
+          .slice(0, 2)
+          .map((w) => w[0])
+          .join("")}
+      </p>
     </div>
   );
 }
