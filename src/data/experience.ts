@@ -15,22 +15,6 @@ export interface Job {
 export const experience: Job[] = [
   {
     role: "Software Engineer",
-    company: "Carter Pierce",
-    location: "New York, NY",
-    start: "Jun 2026",
-    end: "Present",
-    summary: "Production recruiting platform for an executive search firm.",
-    bullets: [
-      "Built the production recruiting platform on Next.js, PostgreSQL, and Vercel that recruiters use to run email and text cadences, update Salesforce campaigns, and search parsed resumes.",
-      "Replaced Inngest with a Postgres-backed job runner: a per-minute worker, fair scheduling across playbooks, and idempotent cadence steps so one large send cannot stall the others.",
-      "Shipped bulk email on Azure Communication Services and one-to-one email through Outlook, with hourly and daily caps. A send is recorded as soon as Azure accepts it, so a cut-off job is not retried, and texts go out through Twilio from each recruiter's own number.",
-      "Cut Salesforce API use from about 150 calls a minute to about 3 by reading contact names from a local mirror and a shared cache, and recovered invalid sessions so playbook pages kept loading.",
-      "Built resume ingestion from the shared OneDrive folder. An LLM extracts each new file, matches it to an existing Salesforce contact, and each run stops at a limit so parsing spend stays capped.",
-    ],
-    stack: ["Next.js", "PostgreSQL", "Vercel", "Salesforce", "Azure", "Twilio", "LLMs"],
-  },
-  {
-    role: "Software Engineer",
     company: "Altercall",
     location: "Los Angeles, CA",
     start: "Jun 2025",
@@ -45,6 +29,22 @@ export const experience: Job[] = [
       "On the client coaching web app (React, Amplify, Cognito), built engagement grading, CBA call routing, and recording sharing to the AI virtual coach; built multi-agent features (LangGraph, MCP) for its backend.",
     ],
     stack: ["AWS CDK", "Lambda", "RDS PostgreSQL", "React", "Amplify", "Python", "Claude", "LangGraph"],
+  },
+  {
+    role: "Software Engineer",
+    company: "Carter Pierce",
+    location: "New York, NY",
+    start: "Jun 2026",
+    end: "Dec 2026",
+    summary: "Production recruiting platform for an executive search firm.",
+    bullets: [
+      "Built the production recruiting platform on Next.js, PostgreSQL, and Vercel that recruiters use to run email and text cadences, update Salesforce campaigns, and search parsed resumes.",
+      "Replaced Inngest with a Postgres-backed job runner: a per-minute worker, fair scheduling across playbooks, and idempotent cadence steps so one large send cannot stall the others.",
+      "Shipped bulk email on Azure Communication Services and one-to-one email through Outlook, with hourly and daily caps. A send is recorded as soon as Azure accepts it, so a cut-off job is not retried, and texts go out through Twilio from each recruiter's own number.",
+      "Cut Salesforce API use from about 150 calls a minute to about 3 by reading contact names from a local mirror and a shared cache, and recovered invalid sessions so playbook pages kept loading.",
+      "Built resume ingestion from the shared OneDrive folder. An LLM extracts each new file, matches it to an existing Salesforce contact, and each run stops at a limit so parsing spend stays capped.",
+    ],
+    stack: ["Next.js", "PostgreSQL", "Vercel", "Salesforce", "Azure", "Twilio", "LLMs"],
   },
   {
     role: "Software Engineer",

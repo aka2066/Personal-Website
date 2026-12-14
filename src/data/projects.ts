@@ -25,6 +25,7 @@ export interface Project {
   accent: "blue" | "emerald" | "violet" | "amber" | "rose" | "cyan" | "slate";
   stat?: string; // e.g. "1,200+ commits"
   featured?: boolean;
+  caseStudy?: string; // slug of a page under /projects/
 }
 
 export const projects: Project[] = [
@@ -50,11 +51,12 @@ export const projects: Project[] = [
     accent: "blue",
     stat: "1,200+ commits · 77 PRs",
     featured: true,
+    caseStudy: "altercall",
   },
   {
     title: "Carter Pierce Recruiting Platform",
     org: "Carter Pierce",
-    period: "2026 – Present",
+    period: "Jun – Dec 2026",
     summary:
       "Recruiting operations platform plus a public candidate portal for an executive search firm. Salesforce stays the system of record while recruiters work in a faster custom app.",
     highlights: [
@@ -73,6 +75,7 @@ export const projects: Project[] = [
     accent: "emerald",
     stat: "400+ commits",
     featured: true,
+    caseStudy: "carter-pierce",
   },
   {
     title: "CoAuthor.ai",
@@ -94,6 +97,7 @@ export const projects: Project[] = [
     accent: "violet",
     stat: "124 PRs · 350+ commits",
     featured: true,
+    caseStudy: "coauthor",
   },
   {
     title: "8bit Coverage",
