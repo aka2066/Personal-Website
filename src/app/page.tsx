@@ -32,14 +32,13 @@ export default function Home() {
               and solving challenging technical problems.
             </p>
             <p className="text-lg mb-6">
-              Currently at AskBubs in Los Angeles, I engineer AI-powered systems using Python, Node.js, and Next.js, 
-              integrating OpenAI and Gemini LLM APIs with LangChain for content refinement. I design and deploy 
-              sequential AI Agents that automate text processing and scale to serve thousands of users.
+              Today I build production systems end to end. At Carter Pierce I run the recruiting platform recruiters use
+              for email and text cadences, Salesforce campaigns and resume search. At Altercall I built the AWS sales data
+              platform, a 50+ view analytics dashboard, and AI tools for sales leadership.
             </p>
             <p className="text-lg mb-6">
-              Beyond AskBubs, I build production systems end to end: a serverless sales-analytics platform on AWS for
-              AlterCall, a Salesforce-integrated recruiting platform and candidate portal for CarterPierce, and AI-first
-              mobile apps for sports stats, personal finance and fitness.
+              Before that, at AskBubs, I designed the sequential AI agents behind CoAuthor.ai, scaling it to 10,000+ users
+              with OpenAI, Gemini and LangChain.
             </p>
             <p className="text-lg">
               My experience spans from developing portable ground control systems for the Department of Defense to 
@@ -56,11 +55,40 @@ export default function Home() {
           <h2 className="text-3xl font-bold mb-12 text-center">Experience</h2>
           
           <div className="max-w-4xl mx-auto">
+            <div className="mb-12 border-l-4 border-blue-600 pl-6">
+              <h3 className="text-2xl font-bold mb-2">Software Engineer</h3>
+              <h4 className="text-xl text-gray-600 dark:text-gray-400 mb-2">Carter Pierce</h4>
+              <p className="text-gray-500 dark:text-gray-400 mb-4">Jun 2026 - Present | New York, NY</p>
+              
+              <ul className="list-disc list-inside mb-4 text-gray-700 dark:text-gray-300">
+                <li>Built the production recruiting platform on Next.js, PostgreSQL, and Vercel that recruiters use to run email and text cadences, update Salesforce campaigns, and search parsed resumes.</li>
+                <li>Replaced Inngest with a Postgres-backed job runner: a per-minute worker, fair scheduling across playbooks, and idempotent cadence steps so one large send cannot stall the others.</li>
+                <li>Shipped bulk email on Azure Communication Services and one-to-one email through Outlook, with hourly and daily caps. A send is recorded as soon as Azure accepts it, so a cut-off job is not retried, and texts go out through Twilio from each recruiter&apos;s own number.</li>
+                <li>Cut Salesforce API use from about 150 calls a minute to about 3 by reading contact names from a local mirror and a shared cache, and recovered invalid sessions so playbook pages kept loading.</li>
+                <li>Built resume ingestion from the shared OneDrive folder. An LLM extracts each new file, matches it to an existing Salesforce contact, and each run stops at a limit so parsing spend stays capped.</li>
+              </ul>
+            </div>
+
+            <div className="mb-12 border-l-4 border-blue-600 pl-6">
+              <h3 className="text-2xl font-bold mb-2">Software Engineer</h3>
+              <h4 className="text-xl text-gray-600 dark:text-gray-400 mb-2">Altercall</h4>
+              <p className="text-gray-500 dark:text-gray-400 mb-4">Jun 2025 - Present | Los Angeles, CA</p>
+              
+              <ul className="list-disc list-inside mb-4 text-gray-700 dark:text-gray-300">
+                <li>Built the sales data platform on AWS (Lambda, RDS PostgreSQL, CDK): a HubSpot-to-Postgres pipeline synced every 15 minutes, feeding every dashboard and Slack report from one set of metric definitions.</li>
+                <li>Built a React sales analytics dashboard on Amplify with Cognito access control: 50+ views (lead funnel, dialer stats, speed-to-lead, cohort ROAS, Meta ad performance), each reconciled to HubSpot&apos;s reports.</li>
+                <li>Shipped a gamified SDR and AE leaderboard with a weekly points system, call-recording playback, and HubSpot drill-downs, plus daily and weekly Slack leaderboards in Python.</li>
+                <li>Built AI tools for sales leadership: an analyst chatbot (an LLM agent with read-only SQL over CRM data and call transcripts) and a generator that writes Claude pre-call briefs for every closer call.</li>
+                <li>Cut the slowest leaderboard query from 178 s to 1.6 s, added Postgres response caching and query timeouts after a production outage, and hardened CI/CD with Secrets Manager.</li>
+                <li>On the client coaching web app (React, Amplify, Cognito), built engagement grading, CBA call routing, and recording sharing to the AI virtual coach; built multi-agent features (LangGraph, MCP) for its backend.</li>
+              </ul>
+            </div>
+
             {/* Experience Item 1 */}
             <div className="mb-12 border-l-4 border-blue-600 pl-6">
               <h3 className="text-2xl font-bold mb-2">Software Engineer</h3>
               <h4 className="text-xl text-gray-600 dark:text-gray-400 mb-2">AskBubs</h4>
-              <p className="text-gray-500 dark:text-gray-400 mb-4">Jan 2023 - Present | Los Angeles, CA</p>
+              <p className="text-gray-500 dark:text-gray-400 mb-4">Jan 2023 - May 2025 | Los Angeles, CA</p>
               
               <ul className="list-disc list-inside mb-4 text-gray-700 dark:text-gray-300">
                 <li>Engineered an AI-powered text enhancement pipeline leveraging Python, Node.js, and Next.js, integrating OpenAI and Gemini LLM APIs with LangChain to drive seamless and dynamic content refinement for users.</li>
@@ -77,6 +105,7 @@ export default function Home() {
               
               <ul className="list-disc list-inside mb-4 text-gray-700 dark:text-gray-300">
                 <li>Led the development of a portable ground control system and a UAV command and control center for a Department of Defense (DoD) contract, designed in Autodesk Inventor to ensure robust and efficient operations.</li>
+                <li>Designed and developed data-driven solutions, including ETL pipelines and data modeling, for UAV command and control systems using Java and Python, improving data integrity.</li>
                 <li>Collaborated as part of a three-person engineering team on a NASA SBIR Phase 1 contract to develop Multidisciplinary Instrument Tool and Analysis (MITA), an AI framework integrating machine learning algorithms, ETL pipelines, data processing, and communication protocols.</li>
                 <li>Constructed MITA&apos;s user interface using React, Node, Express, Rest APIs, and AWS alongside a live data pipeline to process unstructured data by integrating a telemetry server and cloud storage to display insights on Open MCT.</li>
               </ul>
