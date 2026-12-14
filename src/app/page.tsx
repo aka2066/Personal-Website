@@ -1,370 +1,94 @@
-import Link from 'next/link';
-import HeroSection from '../components/HeroSection';
-import Navigation from '../components/Navigation';
-import ProjectsSection from '../components/ProjectsSection';
+import Navigation from "../components/Navigation";
+import HeroSection from "../components/HeroSection";
+import ExperienceSection from "../components/ExperienceSection";
+import ProjectsSection from "../components/ProjectsSection";
+import SectionHeading from "../components/SectionHeading";
+import { GitHubIcon, LinkedInIcon, MailIcon } from "../components/Icons";
+import { skills } from "../data/experience";
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-white dark:bg-gray-900">
-      {/* Home icon in top left */}
-      <div className="fixed top-4 left-4 z-50">
-        <Link href="#" className="text-xl font-bold hover:text-blue-600 transition flex items-center">
-          <svg xmlns="http://www.w3.org/2000/svg" className="h-7 w-7" fill="currentColor" viewBox="0 0 24 24">
-            <path d="M12 2.1L1 12h3v9h7v-6h2v6h7v-9h3L12 2.1z" />
-          </svg>
-        </Link>
-      </div>
-
-      {/* Navigation Menu */}
+    <div className="min-h-screen bg-zinc-950 text-zinc-300 antialiased">
       <Navigation />
 
-      {/* Animated Hero Section with Polaroid Images */}
-      <HeroSection />
+      <main>
+        <HeroSection />
+        <ExperienceSection />
+        <ProjectsSection />
 
-      {/* About Section */}
-      <section id="about" className="py-20 bg-gray-50 dark:bg-gray-800">
-        <div className="container mx-auto px-4">
-          <h2 className="text-3xl font-bold mb-12 text-center">About Me</h2>
-          <div className="max-w-3xl mx-auto">
-            <p className="text-lg mb-6">
-              I am a Software Engineer with expertise in Full Stack Web Development, Data Science, and AI technologies. 
-              My background in Computer Engineering provides me with a strong foundation for building complex systems 
-              and solving challenging technical problems.
-            </p>
-            <p className="text-lg mb-6">
-              Today I build production systems end to end. At Carter Pierce I run the recruiting platform recruiters use
-              for email and text cadences, Salesforce campaigns and resume search. At Altercall I built the AWS sales data
-              platform, a 50+ view analytics dashboard, and AI tools for sales leadership.
-            </p>
-            <p className="text-lg mb-6">
-              Before that, at AskBubs, I designed the sequential AI agents behind CoAuthor.ai, scaling it to 10,000+ users
-              with OpenAI, Gemini and LangChain.
-            </p>
-            <p className="text-lg">
-              My experience spans from developing portable ground control systems for the Department of Defense to 
-              creating AI frameworks for NASA. I thrive in fast-paced environments and consistently deliver 
-              high-performance, well-architected solutions under tight deadlines.
-            </p>
-          </div>
-        </div>
-      </section>
+        {/* Skills + Education */}
+        <section id="skills" className="mx-auto max-w-6xl px-6 py-24 md:py-32">
+          <SectionHeading index="03" title="Skills" subtitle="The tools I reach for most, grouped by where they sit in the stack." />
 
-      {/* Experience Section */}
-      <section id="experience" className="py-20">
-        <div className="container mx-auto px-4">
-          <h2 className="text-3xl font-bold mb-12 text-center">Experience</h2>
-          
-          <div className="max-w-4xl mx-auto">
-            <div className="mb-12 border-l-4 border-blue-600 pl-6">
-              <h3 className="text-2xl font-bold mb-2">Software Engineer</h3>
-              <h4 className="text-xl text-gray-600 dark:text-gray-400 mb-2">Carter Pierce</h4>
-              <p className="text-gray-500 dark:text-gray-400 mb-4">Jun 2026 - Present | New York, NY</p>
-              
-              <ul className="list-disc list-inside mb-4 text-gray-700 dark:text-gray-300">
-                <li>Built the production recruiting platform on Next.js, PostgreSQL, and Vercel that recruiters use to run email and text cadences, update Salesforce campaigns, and search parsed resumes.</li>
-                <li>Replaced Inngest with a Postgres-backed job runner: a per-minute worker, fair scheduling across playbooks, and idempotent cadence steps so one large send cannot stall the others.</li>
-                <li>Shipped bulk email on Azure Communication Services and one-to-one email through Outlook, with hourly and daily caps. A send is recorded as soon as Azure accepts it, so a cut-off job is not retried, and texts go out through Twilio from each recruiter&apos;s own number.</li>
-                <li>Cut Salesforce API use from about 150 calls a minute to about 3 by reading contact names from a local mirror and a shared cache, and recovered invalid sessions so playbook pages kept loading.</li>
-                <li>Built resume ingestion from the shared OneDrive folder. An LLM extracts each new file, matches it to an existing Salesforce contact, and each run stops at a limit so parsing spend stays capped.</li>
-              </ul>
-            </div>
-
-            <div className="mb-12 border-l-4 border-blue-600 pl-6">
-              <h3 className="text-2xl font-bold mb-2">Software Engineer</h3>
-              <h4 className="text-xl text-gray-600 dark:text-gray-400 mb-2">Altercall</h4>
-              <p className="text-gray-500 dark:text-gray-400 mb-4">Jun 2025 - Present | Los Angeles, CA</p>
-              
-              <ul className="list-disc list-inside mb-4 text-gray-700 dark:text-gray-300">
-                <li>Built the sales data platform on AWS (Lambda, RDS PostgreSQL, CDK): a HubSpot-to-Postgres pipeline synced every 15 minutes, feeding every dashboard and Slack report from one set of metric definitions.</li>
-                <li>Built a React sales analytics dashboard on Amplify with Cognito access control: 50+ views (lead funnel, dialer stats, speed-to-lead, cohort ROAS, Meta ad performance), each reconciled to HubSpot&apos;s reports.</li>
-                <li>Shipped a gamified SDR and AE leaderboard with a weekly points system, call-recording playback, and HubSpot drill-downs, plus daily and weekly Slack leaderboards in Python.</li>
-                <li>Built AI tools for sales leadership: an analyst chatbot (an LLM agent with read-only SQL over CRM data and call transcripts) and a generator that writes Claude pre-call briefs for every closer call.</li>
-                <li>Cut the slowest leaderboard query from 178 s to 1.6 s, added Postgres response caching and query timeouts after a production outage, and hardened CI/CD with Secrets Manager.</li>
-                <li>On the client coaching web app (React, Amplify, Cognito), built engagement grading, CBA call routing, and recording sharing to the AI virtual coach; built multi-agent features (LangGraph, MCP) for its backend.</li>
-              </ul>
-            </div>
-
-            {/* Experience Item 1 */}
-            <div className="mb-12 border-l-4 border-blue-600 pl-6">
-              <h3 className="text-2xl font-bold mb-2">Software Engineer</h3>
-              <h4 className="text-xl text-gray-600 dark:text-gray-400 mb-2">AskBubs</h4>
-              <p className="text-gray-500 dark:text-gray-400 mb-4">Jan 2023 - May 2025 | Los Angeles, CA</p>
-              
-              <ul className="list-disc list-inside mb-4 text-gray-700 dark:text-gray-300">
-                <li>Engineered an AI-powered text enhancement pipeline leveraging Python, Node.js, and Next.js, integrating OpenAI and Gemini LLM APIs with LangChain to drive seamless and dynamic content refinement for users.</li>
-                <li>Designed and deployed sequential AI Agents for CoAuthor.ai to automate text processing, delivering polished outputs without user intervention and scaling the product to serve 10,000+ users.</li>
-                <li>Developed and optimized API endpoints to coordinate multi-step LLM transformations, ensuring reliability through rigorous testing with Langfuse and Postman.</li>
-              </ul>
-            </div>
-            
-            {/* Experience Item 2 */}
-            <div className="mb-12 border-l-4 border-blue-600 pl-6">
-              <h3 className="text-2xl font-bold mb-2">Software Engineer</h3>
-              <h4 className="text-xl text-gray-600 dark:text-gray-400 mb-2">LeNgineer</h4>
-              <p className="text-gray-500 dark:text-gray-400 mb-4">Jan 2021 - Dec 2022 | Titusville, FL</p>
-              
-              <ul className="list-disc list-inside mb-4 text-gray-700 dark:text-gray-300">
-                <li>Led the development of a portable ground control system and a UAV command and control center for a Department of Defense (DoD) contract, designed in Autodesk Inventor to ensure robust and efficient operations.</li>
-                <li>Designed and developed data-driven solutions, including ETL pipelines and data modeling, for UAV command and control systems using Java and Python, improving data integrity.</li>
-                <li>Collaborated as part of a three-person engineering team on a NASA SBIR Phase 1 contract to develop Multidisciplinary Instrument Tool and Analysis (MITA), an AI framework integrating machine learning algorithms, ETL pipelines, data processing, and communication protocols.</li>
-                <li>Constructed MITA&apos;s user interface using React, Node, Express, Rest APIs, and AWS alongside a live data pipeline to process unstructured data by integrating a telemetry server and cloud storage to display insights on Open MCT.</li>
-              </ul>
-            </div>
-
-            {/* Experience Item 3 */}
-            <div className="mb-12 border-l-4 border-blue-600 pl-6">
-              <h3 className="text-2xl font-bold mb-2">Computer Engineering Intern</h3>
-              <h4 className="text-xl text-gray-600 dark:text-gray-400 mb-2">Lennovation</h4>
-              <p className="text-gray-500 dark:text-gray-400 mb-4">Jan 2020 - Dec 2020 | Titusville, FL</p>
-              
-              <ul className="list-disc list-inside mb-4 text-gray-700 dark:text-gray-300">
-                <li>Engineered drone technologies incorporating LiDAR for 3D scans via computer vision, with performance assessed using CFD simulations in SolidWorks, streamlining structural assessments and construction workflows.</li>
-                <li>Maintained a robust flight data pipeline by ingesting transactional data across multiple primary data services, leveraging continuous integration and continuous delivery (CI/CD) practices.</li>
-                <li>Established an efficient method for computer workstation setup, including commercial cloud configuration, network mapping, and data management, reducing setup time and improving reliability.</li>
-                <li>Researched, created, and developed proof-of-concept (PoC) prototypes and testing tools using Arduino and Raspberry Pi for prototyping, testing, measurement, and troubleshooting.</li>
-              </ul>
+          <div className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 sm:grid-cols-2 lg:grid-cols-3">
+            {skills.map((g) => (
+              <div key={g.group} className="bg-zinc-950 p-6">
+                <h3 className="font-mono text-xs uppercase tracking-widest text-zinc-500">{g.group}</h3>
+                <ul className="mt-4 flex flex-wrap gap-2">
+                  {g.items.map((s) => (
+                    <li key={s} className="rounded-md border border-white/10 px-2.5 py-1 text-sm text-zinc-200">
+                      {s}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+            <div className="bg-zinc-950 p-6">
+              <h3 className="font-mono text-xs uppercase tracking-widest text-zinc-500">Education</h3>
+              <p className="mt-4 font-medium text-white">B.S. Computer Engineering</p>
+              <p className="text-sm text-zinc-400">University of Central Florida</p>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Skills Section */}
-      <section id="skills" className="py-20 bg-gray-50 dark:bg-gray-800">
-        <div className="container mx-auto px-4">
-          <h2 className="text-3xl font-bold mb-12 text-center">Skills & Technologies</h2>
-          
-          <div className="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {/* Skill Category 1 */}
-            <div className="bg-white dark:bg-gray-900 rounded-lg shadow-md p-6">
-              <h3 className="text-xl font-bold mb-4 text-blue-600 dark:text-blue-400">Web Development</h3>
-              <ul className="space-y-2">
-                <li className="flex items-center">
-                  <span className="mr-2">•</span>
-                  <span>Full Stack Web Development</span>
-                </li>
-                <li className="flex items-center">
-                  <span className="mr-2">•</span>
-                  <span>JavaScript / TypeScript</span>
-                </li>
-                <li className="flex items-center">
-                  <span className="mr-2">•</span>
-                  <span>React / Next.js</span>
-                </li>
-                <li className="flex items-center">
-                  <span className="mr-2">•</span>
-                  <span>Node.js / Express</span>
-                </li>
-                <li className="flex items-center">
-                  <span className="mr-2">•</span>
-                  <span>Tailwind / shadcn/ui</span>
-                </li>
-                <li className="flex items-center">
-                  <span className="mr-2">•</span>
-                  <span>React Native / Expo</span>
-                </li>
-              </ul>
-            </div>
-            
-            {/* Skill Category 2 */}
-            <div className="bg-white dark:bg-gray-900 rounded-lg shadow-md p-6">
-              <h3 className="text-xl font-bold mb-4 text-blue-600 dark:text-blue-400">AI & Machine Learning</h3>
-              <ul className="space-y-2">
-                <li className="flex items-center">
-                  <span className="mr-2">•</span>
-                  <span>AI Agents / LLM Integration</span>
-                </li>
-                <li className="flex items-center">
-                  <span className="mr-2">•</span>
-                  <span>Machine Learning</span>
-                </li>
-                <li className="flex items-center">
-                  <span className="mr-2">•</span>
-                  <span>Deep Learning</span>
-                </li>
-                <li className="flex items-center">
-                  <span className="mr-2">•</span>
-                  <span>Computer Vision</span>
-                </li>
-                <li className="flex items-center">
-                  <span className="mr-2">•</span>
-                  <span>RAG / Vector DBs (Pinecone)</span>
-                </li>
-                <li className="flex items-center">
-                  <span className="mr-2">•</span>
-                  <span>OpenAI / Claude / Gemini APIs</span>
-                </li>
-              </ul>
-            </div>
-            
-            {/* Skill Category 3 */}
-            <div className="bg-white dark:bg-gray-900 rounded-lg shadow-md p-6">
-              <h3 className="text-xl font-bold mb-4 text-blue-600 dark:text-blue-400">Programming Languages</h3>
-              <ul className="space-y-2">
-                <li className="flex items-center">
-                  <span className="mr-2">•</span>
-                  <span>Python</span>
-                </li>
-                <li className="flex items-center">
-                  <span className="mr-2">•</span>
-                  <span>Java</span>
-                </li>
-                <li className="flex items-center">
-                  <span className="mr-2">•</span>
-                  <span>C</span>
-                </li>
-                <li className="flex items-center">
-                  <span className="mr-2">•</span>
-                  <span>Git</span>
-                </li>
-                <li className="flex items-center">
-                  <span className="mr-2">•</span>
-                  <span>FastAPI</span>
-                </li>
-              </ul>
-            </div>
-            
-            {/* Skill Category 4 */}
-            <div className="bg-white dark:bg-gray-900 rounded-lg shadow-md p-6">
-              <h3 className="text-xl font-bold mb-4 text-blue-600 dark:text-blue-400">Data & Databases</h3>
-              <ul className="space-y-2">
-                <li className="flex items-center">
-                  <span className="mr-2">•</span>
-                  <span>Data Science</span>
-                </li>
-                <li className="flex items-center">
-                  <span className="mr-2">•</span>
-                  <span>Data Analysis / Engineering</span>
-                </li>
-                <li className="flex items-center">
-                  <span className="mr-2">•</span>
-                  <span>MongoDB / PostgreSQL</span>
-                </li>
-                <li className="flex items-center">
-                  <span className="mr-2">•</span>
-                  <span>MySQL / SQL</span>
-                </li>
-                <li className="flex items-center">
-                  <span className="mr-2">•</span>
-                  <span>Prisma / Drizzle ORM</span>
-                </li>
-                <li className="flex items-center">
-                  <span className="mr-2">•</span>
-                  <span>DynamoDB / Firebase / Redis</span>
-                </li>
-              </ul>
-            </div>
-            
-            {/* Skill Category 5 */}
-            <div className="bg-white dark:bg-gray-900 rounded-lg shadow-md p-6">
-              <h3 className="text-xl font-bold mb-4 text-blue-600 dark:text-blue-400">Cloud & DevOps</h3>
-              <ul className="space-y-2">
-                <li className="flex items-center">
-                  <span className="mr-2">•</span>
-                  <span>AWS</span>
-                </li>
-                <li className="flex items-center">
-                  <span className="mr-2">•</span>
-                  <span>Azure</span>
-                </li>
-                <li className="flex items-center">
-                  <span className="mr-2">•</span>
-                  <span>GCP</span>
-                </li>
-                <li className="flex items-center">
-                  <span className="mr-2">•</span>
-                  <span>ETL Pipelines</span>
-                </li>
-                <li className="flex items-center">
-                  <span className="mr-2">•</span>
-                  <span>AWS CDK / Lambda / Amplify</span>
-                </li>
-                <li className="flex items-center">
-                  <span className="mr-2">•</span>
-                  <span>Vercel / Docker / CI/CD</span>
-                </li>
-              </ul>
-            </div>
-            
-            {/* Skill Category 6 */}
-            <div className="bg-white dark:bg-gray-900 rounded-lg shadow-md p-6">
-              <h3 className="text-xl font-bold mb-4 text-blue-600 dark:text-blue-400">Engineering Skills</h3>
-              <ul className="space-y-2">
-                <li className="flex items-center">
-                  <span className="mr-2">•</span>
-                  <span>AutoCAD / SolidWorks</span>
-                </li>
-                <li className="flex items-center">
-                  <span className="mr-2">•</span>
-                  <span>AutoDesk Inventor</span>
-                </li>
-                <li className="flex items-center">
-                  <span className="mr-2">•</span>
-                  <span>Raspberry Pi / Arduino</span>
-                </li>
-                <li className="flex items-center">
-                  <span className="mr-2">•</span>
-                  <span>Troubleshooting</span>
-                </li>
-              </ul>
+        {/* Contact */}
+        <section id="contact" className="border-t border-white/5">
+          <div className="relative mx-auto max-w-6xl overflow-hidden px-6 py-24 md:py-32">
+            <div aria-hidden className="pointer-events-none absolute -bottom-40 left-1/2 h-80 w-[700px] -translate-x-1/2 rounded-full bg-emerald-500/10 blur-[100px]" />
+            <div className="relative max-w-2xl">
+              <p className="font-mono text-xs uppercase tracking-[0.2em] text-emerald-400">
+                04 <span className="text-zinc-600">/</span> Contact
+              </p>
+              <h2 className="mt-3 text-4xl font-semibold tracking-tight text-white md:text-5xl">
+                Let&apos;s build something.
+              </h2>
+              <p className="mt-4 text-lg text-zinc-400">
+                I&apos;m open to software engineering roles in AI, full-stack and data. The fastest way to reach me is email.
+              </p>
+
+              <div className="mt-10 flex flex-wrap items-center gap-3">
+                <a
+                  href="mailto:ryan.rahrooh@outlook.com"
+                  className="inline-flex items-center gap-2 rounded-full bg-emerald-400 px-6 py-3 text-sm font-medium text-zinc-950 transition hover:bg-emerald-300"
+                >
+                  <MailIcon className="h-4 w-4" /> ryan.rahrooh@outlook.com
+                </a>
+                <a
+                  href="https://www.linkedin.com/in/ryan-rahrooh/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full border border-white/15 px-5 py-3 text-sm font-medium text-zinc-100 transition hover:border-white/30 hover:bg-white/5"
+                >
+                  <LinkedInIcon className="h-4 w-4" /> LinkedIn
+                </a>
+                <a
+                  href="https://github.com/aka2066"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full border border-white/15 px-5 py-3 text-sm font-medium text-zinc-100 transition hover:border-white/30 hover:bg-white/5"
+                >
+                  <GitHubIcon className="h-4 w-4" /> GitHub
+                </a>
+              </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+      </main>
 
-      {/* Education Section */}
-      <section id="education" className="py-20 bg-white dark:bg-gray-900">
-        <div className="container mx-auto px-4">
-          <h2 className="text-3xl font-bold mb-12 text-center">Education</h2>
-          
-          <div className="max-w-3xl mx-auto border-l-4 border-blue-600 pl-6">
-            <h3 className="text-2xl font-bold mb-2">Bachelor of Science in Computer Engineering</h3>
-            <h4 className="text-xl text-gray-600 dark:text-gray-400 mb-4">University of Central Florida</h4>
-          </div>
-        </div>
-      </section>
-
-      <ProjectsSection />
-
-      {/* Contact Section */}
-      <section id="contact" className="py-20 bg-gray-50 dark:bg-gray-800">
-        <div className="container mx-auto px-4">
-          <h2 className="text-3xl font-bold mb-12 text-center">Contact Me</h2>
-          
-          <div className="max-w-md mx-auto bg-white dark:bg-gray-900 rounded-lg shadow-md p-8">
-            <p className="text-center mb-6">
-              Located in Orlando, FL. Feel free to reach out if you have any questions or would like to work together!
-            </p>
-            
-            <div className="flex justify-center space-x-6">
-              <a href="mailto:ryan.rahrooh@outlook.com" className="text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300" title="Email me">
-                <svg xmlns="http://www.w3.org/2000/svg" className="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                </svg>
-              </a>
-              <a href="https://github.com/aka2066" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300" title="GitHub Profile">
-                <svg xmlns="http://www.w3.org/2000/svg" className="h-8 w-8" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
-                </svg>
-              </a>
-              <a href="https://linkedin.com/in/ryan-rahrooh" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300" title="LinkedIn Profile">
-                <svg xmlns="http://www.w3.org/2000/svg" className="h-8 w-8" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
-                </svg>
-              </a>
-              <a href="tel:4078858302" className="text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300" title="Call me">
-                <svg xmlns="http://www.w3.org/2000/svg" className="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
-                </svg>
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
-      
-      {/* Footer */}
-      <footer className="py-8 bg-gray-800 text-white text-center">
-        <div className="container mx-auto px-4">
-          <p>&copy; {new Date().getFullYear()} Ryan Rahrooh. All rights reserved.</p>
+      <footer className="border-t border-white/5">
+        <div className="mx-auto flex max-w-6xl flex-col gap-2 px-6 py-8 text-sm text-zinc-500 sm:flex-row sm:items-center sm:justify-between">
+          <p>© {new Date().getFullYear()} Ryan Rahrooh</p>
+          <p className="font-mono text-xs">Orlando, FL · Built with Next.js &amp; Tailwind</p>
         </div>
       </footer>
     </div>
