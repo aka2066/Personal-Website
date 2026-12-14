@@ -45,7 +45,7 @@ export default function HeroSection() {
         <motion.p {...fade(0.16)} className="mt-6 max-w-2xl text-lg leading-relaxed text-zinc-400 md:text-xl">
           I build AI products and the data platforms behind them, from LLM agents and RAG to AWS pipelines and the
           dashboards teams run on. Currently engineering at{" "}
-          <span className="text-zinc-100">Carter Pierce</span> and <span className="text-zinc-100">Altercall</span>.
+          <span className="text-zinc-100">Altercall</span>.
         </motion.p>
 
         <motion.div {...fade(0.24)} className="mt-10 flex flex-wrap items-center gap-3">
