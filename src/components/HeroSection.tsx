@@ -56,10 +56,12 @@ export default function HeroSection() {
             View my work
           </a>
           <a
-            href="#experience"
+            href="/Ryan_Rahrooh_Resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
             className="rounded-full border border-white/15 px-6 py-3 text-sm font-medium text-zinc-100 transition hover:border-white/30 hover:bg-white/5"
           >
-            Experience
+            Resume
           </a>
           <div className="ml-2 flex items-center gap-1">
             <a href="https://github.com/aka2066" target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="rounded-full p-2.5 text-zinc-400 transition hover:bg-white/5 hover:text-white">

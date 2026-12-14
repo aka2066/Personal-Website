@@ -3,10 +3,10 @@
 import React, { useEffect, useState } from "react";
 
 const LINKS = [
-  { href: "#experience", label: "Experience" },
-  { href: "#projects", label: "Projects" },
-  { href: "#skills", label: "Skills" },
-  { href: "#contact", label: "Contact" },
+  { href: "/#experience", label: "Experience" },
+  { href: "/#projects", label: "Projects" },
+  { href: "/#skills", label: "Skills" },
+  { href: "/#contact", label: "Contact" },
 ];
 
 export default function Navigation() {
@@ -27,7 +27,7 @@ export default function Navigation() {
       }`}
     >
       <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
-        <a href="#top" className="font-mono text-sm font-semibold tracking-tight text-zinc-100">
+        <a href="/" className="font-mono text-sm font-semibold tracking-tight text-zinc-100">
           ryan<span className="text-emerald-400">.</span>rahrooh
         </a>
 
@@ -38,8 +38,16 @@ export default function Navigation() {
             </a>
           ))}
           <a
+            href="/Ryan_Rahrooh_Resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="rounded-full border border-white/15 px-4 py-1.5 text-sm font-medium text-zinc-100 transition hover:border-white/30 hover:bg-white/5"
+          >
+            Resume
+          </a>
+          <a
             href="mailto:ryan.rahrooh@outlook.com"
-            className="rounded-full bg-emerald-400 px-4 py-1.5 text-sm font-medium text-zinc-950 transition hover:bg-emerald-300"
+            className="-ml-4 rounded-full bg-emerald-400 px-4 py-1.5 text-sm font-medium text-zinc-950 transition hover:bg-emerald-300"
           >
             Get in touch
           </a>
@@ -68,6 +76,9 @@ export default function Navigation() {
               {l.label}
             </a>
           ))}
+          <a href="/Ryan_Rahrooh_Resume.pdf" target="_blank" rel="noopener noreferrer" className="block py-3 text-emerald-400">
+            Resume (PDF)
+          </a>
         </div>
       )}
     </header>

@@ -2,6 +2,7 @@
 
 import React, { useMemo, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { projects, githubAccounts, type Category, type Project } from "../data/projects";
 import SectionHeading from "./SectionHeading";
@@ -105,15 +106,20 @@ function ProjectCard({ project, wide }: { project: Project; wide: boolean }) {
           ))}
         </div>
 
-        {(project.repo || project.live) && (
+        {(project.repo || project.live || project.caseStudy) && (
           <div className="mt-auto flex flex-wrap gap-4 pt-6 text-sm font-medium">
+            {project.caseStudy && (
+              <Link href={`/projects/${project.caseStudy}`} className="inline-flex items-center gap-1 rounded-full bg-emerald-400 px-3.5 py-1.5 text-zinc-950 hover:bg-emerald-300">
+                Read case study →
+              </Link>
+            )}
             {project.repo && (
-              <a href={project.repo} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-zinc-200 hover:text-emerald-400">
+              <a href={project.repo} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 py-1.5 text-zinc-200 hover:text-emerald-400">
                 <GitHubIcon className="h-4 w-4" /> Code
               </a>
             )}
             {project.live && (
-              <a href={project.live} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-zinc-200 hover:text-emerald-400">
+              <a href={project.live} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 py-1.5 text-zinc-200 hover:text-emerald-400">
                 {project.liveLabel ?? "Live site"} <ArrowUpRightIcon />
               </a>
             )}
